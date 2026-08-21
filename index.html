@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --azul:#0F2D4A; --campo:#3E6D8C; --naranja:#E96A2B; --arena:#E9E2D4;
-    --fondo:#F7F8FA; --tinta:#44515C; --tenue:#7B8794; --verde:#2D6A4F; --rojo:#B4472A;
+    --negro:#151515; --vino:#8A1220; --rojo-señal:#C1121F; --gris-claro:#EDEDED;
+    --fondo:#FAFAFA; --tinta:#242424; --tenue:#6E6E6E; --correcto:#151515; --alerta:#8A0F16;
     --titulo:'Poppins',system-ui,sans-serif; --texto:'IBM Plex Sans',system-ui,sans-serif;
     --mono:'IBM Plex Mono',monospace;
   }
@@ -22,60 +22,58 @@
     min-height:100vh;display:flex;flex-direction:column}
 
   /* ── Portada ── */
-  .hero{background:var(--azul);color:#fff;padding:52px 22px 46px;
-    background-image:radial-gradient(circle at 18% 22%, #16385A 0%, #0F2D4A 58%)}
+  .hero{background:var(--negro);color:#fff;padding:52px 22px 46px;
+    background-image:radial-gradient(circle at 18% 22%, #242424 0%, #151515 58%)}
   .hero-int{max-width:900px;margin:0 auto;text-align:center}
-  .isotipo{width:76px;height:76px;border-radius:18px;background:#16385A;margin:0 auto 18px;
+  .isotipo{width:76px;height:76px;border-radius:3px;background:#242424;margin:0 auto 18px;
     display:grid;place-items:center;font-family:var(--titulo);font-weight:700;font-size:21px;
     position:relative;box-shadow:0 8px 26px rgba(0,0,0,.3)}
-  .isotipo span{margin-bottom:11px}
-  .isotipo::after{content:'';position:absolute;bottom:13px;width:27px;height:13px;
-    border-left:3px solid var(--naranja);border-right:3px solid var(--naranja);
-    border-top:3px solid var(--naranja);border-radius:13px 13px 0 0;transform:rotate(180deg)}
+  .isotipo span{margin-bottom:13px}
+  .isotipo::after{content:'';position:absolute;bottom:11px;width:16px;height:16px;border-top:2.5px solid var(--rojo-señal);border-right:2.5px solid var(--rojo-señal);transform:rotate(-45deg)}
   .hero h1{font-family:var(--titulo);font-weight:600;font-size:31px;letter-spacing:.3px;margin-bottom:6px}
-  .hero p{color:#A9C0D4;font-size:15.5px;max-width:560px;margin:0 auto 26px}
+  .hero p{color:#BDBDBD;font-size:15.5px;max-width:560px;margin:0 auto 26px}
   .entrar{display:inline-block;font-family:var(--titulo);font-weight:600;font-size:15.5px;
-    background:var(--naranja);color:#fff;text-decoration:none;padding:14px 34px;border-radius:9px;
+    background:var(--rojo-señal);color:#fff;text-decoration:none;padding:14px 34px;border-radius:9px;
     box-shadow:0 5px 18px rgba(233,106,43,.32)}
-  .entrar:hover{background:#D75E22}
+  .entrar:hover{background:#9B0E18}
 
   main{flex:1;max-width:660px;width:100%;margin:0 auto;padding:42px 20px 50px}
-  h2{font-family:var(--titulo);font-weight:600;font-size:21px;color:var(--azul);margin-bottom:5px}
+  h2{font-family:var(--titulo);font-weight:600;font-size:21px;color:var(--negro);margin-bottom:5px}
   .bajada{color:var(--tenue);font-size:14.5px;margin-bottom:22px}
 
-  .tarjeta{background:#fff;border:1px solid #E2E7EB;border-radius:12px;padding:22px 24px;margin-bottom:18px}
-  label{display:block;font-size:13px;font-weight:600;color:var(--azul);margin-bottom:5px}
+  .tarjeta{background:#fff;border:1px solid #DEDEDE;border-radius:12px;padding:22px 24px;margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--negro);margin-bottom:5px}
   .ayuda{font-size:12.5px;color:var(--tenue);margin-bottom:7px}
-  input{width:100%;font-family:var(--mono);font-size:15px;padding:11px 13px;border:1px solid #CFD6DC;
+  input{width:100%;font-family:var(--mono);font-size:15px;padding:11px 13px;border:1px solid #C9C9C9;
     border-radius:8px;letter-spacing:1px;text-transform:uppercase}
-  input:focus{outline:none;border-color:var(--campo);box-shadow:0 0 0 3px rgba(62,109,140,.12)}
+  input:focus{outline:none;border-color:var(--vino);box-shadow:0 0 0 3px rgba(62,109,140,.12)}
   .campo{margin-bottom:16px}
-  button{font-family:var(--titulo);font-weight:600;font-size:15px;background:var(--campo);color:#fff;
+  button{font-family:var(--titulo);font-weight:600;font-size:15px;background:var(--vino);color:#fff;
     border:none;padding:12px 26px;border-radius:8px;cursor:pointer;width:100%}
-  button:hover{background:#345D78}
+  button:hover{background:#3D3D3D}
   button:disabled{background:var(--tenue);cursor:wait}
 
   .resultado{display:none}
   .resultado.visible{display:block}
   .sello{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:10px;margin-bottom:18px}
-  .sello.valido{background:#E4F0EA;border-left:4px solid var(--verde)}
-  .sello.invalido{background:#F7E7E3;border-left:4px solid var(--rojo)}
+  .sello.valido{background:#ECECEC;border-left:4px solid var(--correcto)}
+  .sello.invalido{background:#F7DFE0;border-left:4px solid var(--alerta)}
   .sello .icono{font-family:var(--titulo);font-weight:700;font-size:22px;width:40px;height:40px;
     border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-  .sello.valido .icono{background:var(--verde)} .sello.invalido .icono{background:var(--rojo)}
+  .sello.valido .icono{background:var(--correcto)} .sello.invalido .icono{background:var(--alerta)}
   .sello b{font-family:var(--titulo);font-size:15.5px;display:block}
-  .sello.valido b{color:var(--verde)} .sello.invalido b{color:var(--rojo)}
+  .sello.valido b{color:var(--correcto)} .sello.invalido b{color:var(--alerta)}
   .sello span{font-size:13.5px;color:var(--tinta)}
 
   table{width:100%;border-collapse:collapse;font-size:14px}
-  td{padding:10px 12px;border-bottom:1px solid #EDF0F3}
-  td.et{width:180px;font-weight:600;color:var(--azul)}
+  td{padding:10px 12px;border-bottom:1px solid #EFEFEF}
+  td.et{width:180px;font-weight:600;color:var(--negro)}
   td.mono{font-family:var(--mono)}
 
-  .nota{background:#F4F6F8;border-radius:9px;padding:14px 16px;font-size:12.5px;color:var(--tenue)}
-  .nota b{color:var(--azul)}
+  .nota{background:#F4F4F4;border-radius:9px;padding:14px 16px;font-size:12.5px;color:var(--tenue)}
+  .nota b{color:var(--negro)}
   footer{text-align:center;color:var(--tenue);font-size:12px;padding:22px}
-  footer a{color:var(--campo)}
+  footer a{color:var(--vino)}
   @media(max-width:520px){.hero h1{font-size:25px}}
 </style>
 </head>
