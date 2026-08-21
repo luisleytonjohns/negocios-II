@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Negocios II</title>
+<meta name="description" content="Competencia de simulación empresarial del curso Negocios II. Acceso al sistema y verificación de documentos.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0F2D4A; --campo:#3E6D8C; --naranja:#E96A2B; --arena:#E9E2D4;
+    --fondo:#F7F8FA; --tinta:#44515C; --tenue:#7B8794; --verde:#2D6A4F; --rojo:#B4472A;
+    --titulo:'Poppins',system-ui,sans-serif; --texto:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--texto);background:var(--fondo);color:var(--tinta);line-height:1.6;
+    min-height:100vh;display:flex;flex-direction:column}
+
+  /* ── Portada ── */
+  .hero{background:var(--azul);color:#fff;padding:52px 22px 46px;
+    background-image:radial-gradient(circle at 18% 22%, #16385A 0%, #0F2D4A 58%)}
+  .hero-int{max-width:900px;margin:0 auto;text-align:center}
+  .isotipo{width:76px;height:76px;border-radius:18px;background:#16385A;margin:0 auto 18px;
+    display:grid;place-items:center;font-family:var(--titulo);font-weight:700;font-size:21px;
+    position:relative;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+  .isotipo span{margin-bottom:11px}
+  .isotipo::after{content:'';position:absolute;bottom:13px;width:27px;height:13px;
+    border-left:3px solid var(--naranja);border-right:3px solid var(--naranja);
+    border-top:3px solid var(--naranja);border-radius:13px 13px 0 0;transform:rotate(180deg)}
+  .hero h1{font-family:var(--titulo);font-weight:600;font-size:31px;letter-spacing:.3px;margin-bottom:6px}
+  .hero p{color:#A9C0D4;font-size:15.5px;max-width:560px;margin:0 auto 26px}
+  .entrar{display:inline-block;font-family:var(--titulo);font-weight:600;font-size:15.5px;
+    background:var(--naranja);color:#fff;text-decoration:none;padding:14px 34px;border-radius:9px;
+    box-shadow:0 5px 18px rgba(233,106,43,.32)}
+  .entrar:hover{background:#D75E22}
+
+  main{flex:1;max-width:660px;width:100%;margin:0 auto;padding:42px 20px 50px}
+  h2{font-family:var(--titulo);font-weight:600;font-size:21px;color:var(--azul);margin-bottom:5px}
+  .bajada{color:var(--tenue);font-size:14.5px;margin-bottom:22px}
+
+  .tarjeta{background:#fff;border:1px solid #E2E7EB;border-radius:12px;padding:22px 24px;margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--azul);margin-bottom:5px}
+  .ayuda{font-size:12.5px;color:var(--tenue);margin-bottom:7px}
+  input{width:100%;font-family:var(--mono);font-size:15px;padding:11px 13px;border:1px solid #CFD6DC;
+    border-radius:8px;letter-spacing:1px;text-transform:uppercase}
+  input:focus{outline:none;border-color:var(--campo);box-shadow:0 0 0 3px rgba(62,109,140,.12)}
+  .campo{margin-bottom:16px}
+  button{font-family:var(--titulo);font-weight:600;font-size:15px;background:var(--campo);color:#fff;
+    border:none;padding:12px 26px;border-radius:8px;cursor:pointer;width:100%}
+  button:hover{background:#345D78}
+  button:disabled{background:var(--tenue);cursor:wait}
+
+  .resultado{display:none}
+  .resultado.visible{display:block}
+  .sello{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:10px;margin-bottom:18px}
+  .sello.valido{background:#E4F0EA;border-left:4px solid var(--verde)}
+  .sello.invalido{background:#F7E7E3;border-left:4px solid var(--rojo)}
+  .sello .icono{font-family:var(--titulo);font-weight:700;font-size:22px;width:40px;height:40px;
+    border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+  .sello.valido .icono{background:var(--verde)} .sello.invalido .icono{background:var(--rojo)}
+  .sello b{font-family:var(--titulo);font-size:15.5px;display:block}
+  .sello.valido b{color:var(--verde)} .sello.invalido b{color:var(--rojo)}
+  .sello span{font-size:13.5px;color:var(--tinta)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:10px 12px;border-bottom:1px solid #EDF0F3}
+  td.et{width:180px;font-weight:600;color:var(--azul)}
+  td.mono{font-family:var(--mono)}
+
+  .nota{background:#F4F6F8;border-radius:9px;padding:14px 16px;font-size:12.5px;color:var(--tenue)}
+  .nota b{color:var(--azul)}
+  footer{text-align:center;color:var(--tenue);font-size:12px;padding:22px}
+  footer a{color:var(--campo)}
+  @media(max-width:520px){.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-int">
+    <div class="isotipo"><span>N.II</span></div>
+    <h1>Sistema Negocios II</h1>
+    <p>Competencia de simulación empresarial del curso Negocios II.</p>
+    <a class="entrar" id="botonEntrar" href="#">Entrar al sistema</a>
+  </div>
+</div>
+
+<main>
+  <h2>Verificar un documento</h2>
+  <p class="bajada">Ingrese el folio y el código de verificación que aparecen al pie del documento.</p>
+
+  <div class="tarjeta">
+    <div class="campo">
+      <label for="folio">Folio</label>
+      <div class="ayuda">Con el formato CER-00000, NOM-00000 o GER-00000.</div>
+      <input type="text" id="folio" placeholder="CER-00047" autocomplete="off">
+    </div>
+    <div class="campo">
+      <label for="codigo">Código de verificación</label>
+      <div class="ayuda">Diez caracteres.</div>
+      <input type="text" id="codigo" placeholder="9D2E5A81C6" maxlength="10" autocomplete="off">
+    </div>
+    <button id="btnVerificar" onclick="verificar()">Verificar documento</button>
+  </div>
+
+  <div class="tarjeta resultado" id="resultado"></div>
+
+  <div class="nota">
+    <b>Sobre los emisores.</b> El certificado de participación en la competencia de simulación empresarial
+    lo emite IDEAX Chile, Instituto de Administración y Dirección Ejecutiva, y acredita el desempeño en
+    esa metodología. La aprobación académica del curso la certifica la institución que lo dicta mediante
+    su acta de calificaciones. La carta de nombramiento es un documento interno de la simulación,
+    emitido por el académico responsable en su calidad de Gerencia General.
+  </div>
+</main>
+
+<footer>
+  Sistema diseñado y desarrollado por Luis Ernest Leyton Johns · Todos los derechos reservados<br>
+  El sistema y sus contenidos son de uso exclusivo de los estudiantes del curso; su reproducción o
+  reutilización fuera de él requiere autorización del autor<br><br>
+  Sistema Negocios II · Luis Ernest Leyton Johns ·
+  <a href="https://orcid.org/0000-0002-4462-403X">ORCID 0000-0002-4462-403X</a> ·
+  <a href="https://linkedin.com/in/luis-leyton-johns">LinkedIn</a>
+</footer>
+
+<script>
+/* Aplicación web del sistema, publicada desde Apps Script */
+var SISTEMA = 'https://script.google.com/macros/s/AKfycbxsl-Omw_-7WacvtNJ1TvcyOTELT9ztYDZjbmyheHuZlFDfGYr-hZvMczfpBoBojf1E/exec';
+
+document.getElementById('botonEntrar').href = SISTEMA + '?p=acceso';
+
+var TIPOS = {
+  certificado: 'Certificado de participación',
+  nombramiento: 'Carta de nombramiento',
+  credencial: 'Credencial de la compañía',
+  memorando: 'Memorando de la Gerencia General',
+  gerencia: 'Comunicación de la Gerencia General'
+};
+
+/* Permite llegar con los datos en el enlace, por ejemplo desde un código QR */
+(function(){
+  var p = new URLSearchParams(location.search);
+  if(p.get('folio')) document.getElementById('folio').value = p.get('folio');
+  if(p.get('codigo')) document.getElementById('codigo').value = p.get('codigo');
+  if(p.get('folio') && p.get('codigo')) verificar();
+})();
+
+function verificar(){
+  var folio = document.getElementById('folio').value.trim();
+  var codigo = document.getElementById('codigo').value.trim();
+  if(!folio || !codigo){ pintar({valido:false, mensaje:'Ingrese el folio y el código.'}); return; }
+
+  var btn = document.getElementById('btnVerificar');
+  btn.disabled = true; btn.textContent = 'Verificando…';
+
+  fetch(SISTEMA + '?p=verificacion&folio=' + encodeURIComponent(folio) +
+        '&codigo=' + encodeURIComponent(codigo))
+    .then(function(r){ return r.json(); })
+    .then(pintar)
+    .catch(function(){
+      pintar({valido:false, mensaje:'No fue posible conectar con el servicio de verificación. Intente más tarde.'});
+    })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Verificar documento'; });
+}
+
+function pintar(r){
+  var cont = document.getElementById('resultado');
+  cont.classList.add('visible');
+  if(!r.valido){
+    cont.innerHTML =
+      '<div class="sello invalido"><div class="icono">!</div>' +
+      '<div><b>Documento no verificado</b><span>' +
+      (r.mensaje || 'Los datos no corresponden a un documento emitido.') + '</span></div></div>';
+    return;
+  }
+  cont.innerHTML =
+    '<div class="sello valido"><div class="icono">&#10003;</div>' +
+    '<div><b>Documento auténtico</b><span>Emitido por el Sistema Negocios II.</span></div></div>' +
+    '<table>' +
+    fila('Tipo de documento', TIPOS[r.tipo] || r.tipo) +
+    fila('A nombre de', r.nombre) +
+    fila('Detalle', r.detalle) +
+    fila('Emisor', r.emisor) +
+    fila('Folio', r.folio, true) +
+    fila('Fecha de emisión', new Date(r.fechaEmision).toLocaleDateString('es-CL')) +
+    '</table>';
+}
+
+function fila(et, val, mono){
+  return '<tr><td class="et">' + et + '</td><td' + (mono ? ' class="mono"' : '') + '>' +
+         (val || '') + '</td></tr>';
+}
+</script>
+</body>
+</html>
