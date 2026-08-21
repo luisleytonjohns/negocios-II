@@ -9,90 +9,266 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --negro:#151515; --vino:#8A1220; --rojo-señal:#C1121F; --gris-claro:#EDEDED;
-    --fondo:#FAFAFA; --tinta:#242424; --tenue:#6E6E6E; --correcto:#151515; --alerta:#8A0F16;
-    --titulo:'Poppins',system-ui,sans-serif; --texto:'IBM Plex Sans',system-ui,sans-serif;
-    --mono:'IBM Plex Mono',monospace;
+    --fondo:#0B0D0F;
+    --superficie:#15181C;
+    --superficie-2:#1C2025;
+    --borde:#2A2F35;
+    --tinta:#F4F5F6;
+    --tenue:#9AA0A6;
+    --rojo:#E31B23;
+    --rojo-oscuro:#A80F18;
+    --valido:#3FA46A;
+    --invalido:#E5484D;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --texto:'Inter',system-ui,sans-serif;
+    --r-sm:4px; --r-md:6px; --r-lg:8px;
   }
+
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--texto);background:var(--fondo);color:var(--tinta);line-height:1.6;
-    min-height:100vh;display:flex;flex-direction:column}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--texto);font-size:14px;line-height:1.6;
+    background:var(--fondo);color:var(--tinta);
+    min-height:100vh;display:flex;flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
 
-  /* ── Portada ── */
-  .hero{background:var(--negro);color:#fff;padding:52px 22px 46px;
-    background-image:radial-gradient(circle at 18% 22%, #242424 0%, #151515 58%)}
-  .hero-int{max-width:900px;margin:0 auto;text-align:center}
-  .isotipo{width:76px;height:76px;border-radius:3px;background:#242424;margin:0 auto 18px;
-    display:grid;place-items:center;font-family:var(--titulo);font-weight:700;font-size:21px;
-    position:relative;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+  /* ────────────────────────────  PORTADA  ──────────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;
+    border-bottom:1px solid var(--borde);
+    background:
+      radial-gradient(900px 460px at 50% 0%, #16191E 0%, rgba(11,13,15,0) 68%),
+      var(--fondo);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(244,245,246,.05) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(60% 70% at 50% 40%, #000 0%, transparent 100%);
+    mask-image:radial-gradient(60% 70% at 50% 40%, #000 0%, transparent 100%);
+  }
+
+  .hero-int{
+    position:relative;z-index:2;
+    max-width:760px;margin:0 auto;padding:74px 24px 66px;
+    text-align:center;
+  }
+
+  .isotipo{
+    width:74px;height:74px;margin:0 auto 26px;position:relative;
+    background:var(--superficie-2);border:1px solid var(--borde);border-radius:var(--r-md);
+    display:grid;place-items:center;
+    font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.5px;
+    color:var(--tinta);
+  }
   .isotipo span{margin-bottom:13px}
-  .isotipo::after{content:'';position:absolute;bottom:11px;width:16px;height:16px;border-top:2.5px solid var(--rojo-señal);border-right:2.5px solid var(--rojo-señal);transform:rotate(-45deg)}
-  .hero h1{font-family:var(--titulo);font-weight:600;font-size:31px;letter-spacing:.3px;margin-bottom:6px}
-  .hero p{color:#BDBDBD;font-size:15.5px;max-width:560px;margin:0 auto 26px}
-  .entrar{display:inline-block;font-family:var(--titulo);font-weight:600;font-size:15.5px;
-    background:var(--rojo-señal);color:#fff;text-decoration:none;padding:14px 34px;border-radius:9px;
-    box-shadow:0 5px 18px rgba(233,106,43,.32)}
-  .entrar:hover{background:#9B0E18}
+  .isotipo::after{
+    content:'';position:absolute;bottom:12px;width:15px;height:15px;
+    border-top:2.5px solid var(--rojo);border-right:2.5px solid var(--rojo);
+    transform:rotate(-45deg);
+  }
 
-  main{flex:1;max-width:660px;width:100%;margin:0 auto;padding:42px 20px 50px}
-  h2{font-family:var(--titulo);font-weight:600;font-size:21px;color:var(--negro);margin-bottom:5px}
-  .bajada{color:var(--tenue);font-size:14.5px;margin-bottom:22px}
+  h1{
+    font-family:var(--display);font-weight:700;font-size:42px;line-height:1.08;
+    letter-spacing:-.5px;margin-bottom:16px;
+  }
+  h1 em{font-style:normal;color:var(--rojo)}
+  .regla{width:52px;height:3px;background:var(--rojo);border-radius:2px;margin:0 auto 20px}
+  .bajada{color:var(--tenue);font-size:15px;max-width:440px;margin:0 auto 32px}
 
-  .tarjeta{background:#fff;border:1px solid #DEDEDE;border-radius:12px;padding:22px 24px;margin-bottom:18px}
-  label{display:block;font-size:13px;font-weight:600;color:var(--negro);margin-bottom:5px}
-  .ayuda{font-size:12.5px;color:var(--tenue);margin-bottom:7px}
-  input{width:100%;font-family:var(--mono);font-size:15px;padding:11px 13px;border:1px solid #C9C9C9;
-    border-radius:8px;letter-spacing:1px;text-transform:uppercase}
-  input:focus{outline:none;border-color:var(--vino);box-shadow:0 0 0 3px rgba(62,109,140,.12)}
-  .campo{margin-bottom:16px}
-  button{font-family:var(--titulo);font-weight:600;font-size:15px;background:var(--vino);color:#fff;
-    border:none;padding:12px 26px;border-radius:8px;cursor:pointer;width:100%}
-  button:hover{background:#3D3D3D}
-  button:disabled{background:var(--tenue);cursor:wait}
+  .entrar{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:var(--texto);font-weight:600;font-size:15px;
+    background:var(--rojo);color:#fff;text-decoration:none;
+    padding:14px 30px;border-radius:var(--r-md);
+    transition:background 180ms ease, box-shadow 180ms ease;
+  }
+  .entrar svg{width:17px;height:17px;transition:transform 180ms ease}
+  .entrar:hover{background:#F02730;box-shadow:0 2px 14px rgba(227,27,35,.28)}
+  .entrar:hover svg{transform:translateX(3px)}
+
+  .atributos{
+    display:flex;justify-content:center;flex-wrap:wrap;
+    margin-top:48px;border-top:1px solid var(--borde);padding-top:24px;
+  }
+  .atributo{
+    display:flex;align-items:center;gap:10px;
+    padding:0 22px;border-left:1px solid var(--borde);
+  }
+  .atributo:first-child{border-left:none}
+  .atributo svg{width:20px;height:20px;color:var(--rojo);flex:none}
+  .atributo span{font-size:12.5px;line-height:1.35;color:var(--tenue);text-align:left}
+
+  /* ────────────────────────────  VERIFICADOR  ──────────────────────────── */
+  main{flex:1;width:100%;max-width:660px;margin:0 auto;padding:56px 24px 64px}
+
+  .encabezado{text-align:center;margin-bottom:28px}
+  .etiqueta{
+    font-size:11px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;
+    color:var(--rojo);margin-bottom:10px;
+  }
+  h2{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.2px;margin-bottom:6px}
+  .intro{color:var(--tenue);font-size:14px;max-width:440px;margin:0 auto}
+
+  .panel{
+    background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-lg);
+    padding:24px;margin-bottom:20px;
+  }
+  .campo{margin-bottom:18px}
+  label{
+    display:block;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--tinta);margin-bottom:6px;
+  }
+  .ayuda{font-size:12.5px;color:var(--tenue);margin-bottom:8px}
+  input{
+    width:100%;font-family:var(--texto);font-size:14.5px;font-weight:500;
+    padding:11px 13px;color:var(--tinta);
+    background:var(--superficie-2);border:1px solid var(--borde);border-radius:var(--r-md);
+    letter-spacing:1.2px;text-transform:uppercase;text-align:center;
+    transition:border-color 160ms ease, box-shadow 160ms ease;
+  }
+  input::placeholder{color:#5E656C;letter-spacing:1.2px}
+  input:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(227,27,35,.16)}
+
+  button{
+    font-family:var(--texto);font-weight:600;font-size:14.5px;
+    background:var(--rojo);color:#fff;border:none;
+    padding:12px 26px;border-radius:var(--r-md);cursor:pointer;width:100%;
+    transition:background 180ms ease;
+  }
+  button:hover{background:#F02730}
+  button:disabled{background:var(--superficie-2);color:var(--tenue);cursor:wait}
 
   .resultado{display:none}
-  .resultado.visible{display:block}
-  .sello{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:10px;margin-bottom:18px}
-  .sello.valido{background:#ECECEC;border-left:4px solid var(--correcto)}
-  .sello.invalido{background:#F7DFE0;border-left:4px solid var(--alerta)}
-  .sello .icono{font-family:var(--titulo);font-weight:700;font-size:22px;width:40px;height:40px;
-    border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-  .sello.valido .icono{background:var(--correcto)} .sello.invalido .icono{background:var(--alerta)}
-  .sello b{font-family:var(--titulo);font-size:15.5px;display:block}
-  .sello.valido b{color:var(--correcto)} .sello.invalido b{color:var(--alerta)}
-  .sello span{font-size:13.5px;color:var(--tinta)}
+  .resultado.visible{display:block;animation:aparecer 200ms ease}
+  @keyframes aparecer{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  td{padding:10px 12px;border-bottom:1px solid #EFEFEF}
-  td.et{width:180px;font-weight:600;color:var(--negro)}
-  td.mono{font-family:var(--mono)}
+  .sello{display:flex;align-items:flex-start;gap:13px;padding:15px 16px;border-radius:var(--r-md);
+    background:var(--superficie-2);border-left:3px solid var(--borde);margin-bottom:20px;text-align:left}
+  .sello.valido{border-left-color:var(--valido)}
+  .sello.invalido{border-left-color:var(--invalido)}
+  .sello .icono{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-family:var(--display);font-weight:700;font-size:17px;color:#fff}
+  .sello.valido .icono{background:var(--valido)}
+  .sello.invalido .icono{background:var(--invalido)}
+  .sello b{font-family:var(--display);font-weight:600;font-size:15px;display:block;margin-bottom:2px}
+  .sello.valido b{color:var(--valido)} .sello.invalido b{color:var(--invalido)}
+  .sello span{font-size:13.5px;color:var(--tenue)}
 
-  .nota{background:#F4F4F4;border-radius:9px;padding:14px 16px;font-size:12.5px;color:var(--tenue)}
-  .nota b{color:var(--negro)}
-  footer{text-align:center;color:var(--tenue);font-size:12px;padding:22px}
-  footer a{color:var(--vino)}
-  @media(max-width:520px){.hero h1{font-size:25px}}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
+  tr:first-child td{border-top:1px solid var(--borde)}
+  td{padding:10px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+  td.et{width:170px;font-size:11px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;
+    color:var(--tenue);padding-top:12px}
+  td.folio{font-family:var(--display);font-weight:600;letter-spacing:.6px}
+
+  .nota{
+    background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-lg);
+    padding:18px 20px;font-size:12.5px;line-height:1.65;color:var(--tenue);
+  }
+  .nota b{color:var(--tinta);font-weight:600}
+
+  footer{
+    border-top:1px solid var(--borde);
+    text-align:center;color:var(--tenue);font-size:11.5px;line-height:1.8;
+    padding:26px 24px 34px;
+  }
+  footer a{color:var(--tenue);text-decoration:none;border-bottom:1px solid var(--borde)}
+  footer a:hover{color:var(--tinta)}
+  .firma{margin-top:14px;font-family:var(--display);font-weight:500;font-size:12px;color:#71787E;
+    letter-spacing:.4px}
+
+  /* ────────────────────────────  ADAPTACIÓN  ──────────────────────────── */
+  @media(max-width:700px){
+    .hero-int{padding:54px 22px 50px}
+    h1{font-size:32px}
+    .isotipo{width:64px;height:64px;font-size:18px;margin-bottom:22px}
+    .atributos{margin-top:36px}
+    .atributo{padding:8px 14px;border-left:none;border-top:1px solid var(--borde);width:50%}
+    .atributo:nth-child(2n){border-left:1px solid var(--borde)}
+    main{padding:44px 20px 50px}
+    td.et{width:120px}
+  }
+  @media(max-width:420px){
+    h1{font-size:27px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
 
-<div class="hero">
+<header class="hero">
   <div class="hero-int">
+
     <div class="isotipo"><span>N.II</span></div>
-    <h1>Sistema Negocios II</h1>
-    <p>Competencia de simulación empresarial del curso Negocios II.</p>
-    <a class="entrar" id="botonEntrar" href="#">Entrar al sistema</a>
+
+    <h1>Sistema Negocios <em>II</em></h1>
+    <div class="regla"></div>
+    <p class="bajada">Competencia de simulación empresarial del curso Negocios II.</p>
+
+    <a class="entrar" id="botonEntrar" href="#">
+      Entrar al sistema
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+    </a>
+
+    <div class="atributos">
+      <div class="atributo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 20V14M12 20V8M19 20V4"/>
+        </svg>
+        <span>Decisiones<br>estratégicas</span>
+      </div>
+      <div class="atributo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+        <span>Simulación<br>empresarial</span>
+      </div>
+      <div class="atributo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.2"/>
+          <path d="M3 20v-1.4A4.6 4.6 0 0 1 7.6 14h2.8a4.6 4.6 0 0 1 4.6 4.6V20"/>
+          <path d="M16.5 5.6a3.2 3.2 0 0 1 0 5.6M17.5 14h.4a3.6 3.6 0 0 1 3.6 3.6V20"/>
+        </svg>
+        <span>Trabajo<br>en equipo</span>
+      </div>
+      <div class="atributo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
+          <path d="M7 6H4.5v1.5A3.5 3.5 0 0 0 8 11M17 6h2.5v1.5A3.5 3.5 0 0 1 16 11"/>
+          <path d="M12 14v3M9 20h6M10 17h4"/>
+        </svg>
+        <span>Competencia<br>y resultados</span>
+      </div>
+    </div>
+
   </div>
-</div>
+</header>
 
 <main>
-  <h2>Verificar un documento</h2>
-  <p class="bajada">Ingrese el folio y el código de verificación que aparecen al pie del documento.</p>
+  <div class="encabezado">
+    <div class="etiqueta">Verificación</div>
+    <h2>Verificar un documento</h2>
+    <p class="intro">Ingrese el folio y el código de verificación que aparecen al pie del documento.</p>
+  </div>
 
-  <div class="tarjeta">
+  <div class="panel">
     <div class="campo">
       <label for="folio">Folio</label>
       <div class="ayuda">Con el formato CER-00000, NOM-00000 o GER-00000.</div>
@@ -106,7 +282,7 @@
     <button id="btnVerificar" onclick="verificar()">Verificar documento</button>
   </div>
 
-  <div class="tarjeta resultado" id="resultado"></div>
+  <div class="panel resultado" id="resultado"></div>
 
   <div class="nota">
     <b>Sobre los emisores.</b> El certificado de participación en la competencia de simulación empresarial
@@ -120,10 +296,12 @@
 <footer>
   Sistema diseñado y desarrollado por Luis Ernest Leyton Johns · Todos los derechos reservados<br>
   El sistema y sus contenidos son de uso exclusivo de los estudiantes del curso; su reproducción o
-  reutilización fuera de él requiere autorización del autor<br><br>
-  Sistema Negocios II · Luis Ernest Leyton Johns ·
-  <a href="https://orcid.org/0000-0002-4462-403X">ORCID 0000-0002-4462-403X</a> ·
-  <a href="https://linkedin.com/in/luis-leyton-johns">LinkedIn</a>
+  reutilización fuera de él requiere autorización del autor
+  <div class="firma">
+    Sistema Negocios II · Luis Ernest Leyton Johns ·
+    <a href="https://orcid.org/0000-0002-4462-403X">ORCID 0000-0002-4462-403X</a> ·
+    <a href="https://linkedin.com/in/luis-leyton-johns">LinkedIn</a>
+  </div>
 </footer>
 
 <script>
@@ -189,8 +367,8 @@ function pintar(r){
     '</table>';
 }
 
-function fila(et, val, mono){
-  return '<tr><td class="et">' + et + '</td><td' + (mono ? ' class="mono"' : '') + '>' +
+function fila(et, val, folio){
+  return '<tr><td class="et">' + et + '</td><td' + (folio ? ' class="folio"' : '') + '>' +
          (val || '') + '</td></tr>';
 }
 </script>
