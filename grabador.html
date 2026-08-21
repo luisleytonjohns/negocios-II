@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grabar mensaje de voz · Sistema Negocios II</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+  :root{
+    --negro:#151515; --carbon:#242424; --rojo:#C1121F; --alerta:#8A0F16;
+    --fondo:#FAFAFA; --tinta:#242424; --tenue:#6E6E6E; --borde:#DEDEDE;
+    --titulo:'Poppins',system-ui,sans-serif; --texto:'IBM Plex Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--texto);background:var(--fondo);color:var(--tinta);
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .caja{background:#fff;border:1px solid var(--borde);border-radius:3px;padding:30px 32px;
+        max-width:420px;width:100%;box-shadow:0 10px 34px rgba(0,0,0,.07)}
+
+  .isotipo{width:52px;height:52px;border-radius:3px;background:var(--carbon);margin:0 auto 14px;
+           display:grid;place-items:center;font-family:var(--titulo);font-weight:700;
+           font-size:15px;color:#fff;position:relative}
+  .isotipo span{margin-bottom:11px}
+  .isotipo::after{content:'';position:absolute;bottom:9px;width:13px;height:13px;
+    border-top:2.5px solid var(--rojo);border-right:2.5px solid var(--rojo);
+    transform:rotate(-45deg)}
+
+  h1{font-family:var(--titulo);font-size:19px;color:var(--negro);text-align:center;
+     font-weight:600}
+  .sub{font-size:13px;color:var(--tenue);text-align:center;margin-top:6px;line-height:1.5}
+
+  .contador{font-family:var(--titulo);font-size:38px;color:var(--negro);text-align:center;
+            margin:24px 0 6px;letter-spacing:1px}
+  .estado{font-size:12.5px;color:var(--tenue);text-align:center;min-height:20px;line-height:1.5}
+
+  .punto{width:11px;height:11px;background:var(--rojo);border-radius:50%;display:inline-block;
+         margin-right:7px;vertical-align:middle;opacity:0}
+  .grabando .punto{opacity:1;animation:latido 1.1s ease-in-out infinite}
+  @keyframes latido{0%,100%{opacity:1}50%{opacity:.25}}
+
+  button{font-family:var(--texto);font-size:14px;font-weight:600;padding:13px 20px;
+         border-radius:3px;border:1px solid transparent;cursor:pointer;width:100%;
+         margin-top:10px}
+  .principal{background:var(--rojo);color:#fff}
+  .principal:hover{background:var(--alerta)}
+  .principal.detener{background:var(--negro)}
+  .secundaria{background:#fff;color:var(--negro);border-color:#C9C9C9}
+  button:disabled{opacity:.45;cursor:not-allowed}
+
+  audio{width:100%;margin-top:16px}
+  .aviso{background:#FBEAEA;border-left:3px solid var(--rojo);padding:12px 14px;
+         font-size:12.5px;line-height:1.55;margin-top:16px;display:none}
+  .pie{font-size:11px;color:var(--tenue);text-align:center;margin-top:20px;line-height:1.6;
+       border-top:1px solid #EFEFEF;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="caja" id="caja">
+  <div class="isotipo"><span>N.II</span></div>
+  <h1>Mensaje de voz</h1>
+  <p class="sub">Grabe aquí su mensaje. Al enviarlo se adjunta al anuncio y esta ventana se cierra sola.</p>
+
+  <div class="contador" id="contador">0:00</div>
+  <div class="estado" id="estado"><span class="punto"></span>Listo para grabar</div>
+
+  <audio id="reproductor" controls style="display:none"></audio>
+
+  <button class="principal" id="btnGrabar" onclick="alternar()">Comenzar a grabar</button>
+  <button class="secundaria" id="btnEnviar" onclick="enviar()" disabled>Usar esta grabación</button>
+  <button class="secundaria" id="btnRepetir" onclick="repetir()" style="display:none">Grabar de nuevo</button>
+
+  <div class="aviso" id="aviso"></div>
+
+  <p class="pie">Sistema Negocios II · Luis Ernest Leyton Johns<br>
+    Esta página solo graba y devuelve el audio al sistema. No lo guarda ni lo envía a ningún otro lugar.</p>
+</div>
+
+<script>
+/*
+ * Esta página existe por una limitación concreta: el sistema corre dentro de un marco
+ * incrustado que Google controla, y ese marco no delega el permiso de micrófono. Como
+ * esta página se sirve desde el propio dominio del curso y se abre como ventana
+ * independiente, sí puede pedirlo.
+ *
+ * El audio nunca sale de aquí hacia otro servidor: se devuelve a la ventana que la
+ * abrió, que es el panel del académico, y es el sistema el que lo guarda.
+ */
+var TOPE_MB = 6;
+var TOPE_SEGUNDOS = 300;
+
+var grabadora = null, trozos = [], base64 = '', cronometro = null, segundos = 0;
+
+var caja = document.getElementById('caja');
+var estado = document.getElementById('estado');
+var contador = document.getElementById('contador');
+var aviso = document.getElementById('aviso');
+var btnGrabar = document.getElementById('btnGrabar');
+var btnEnviar = document.getElementById('btnEnviar');
+var btnRepetir = document.getElementById('btnRepetir');
+var reproductor = document.getElementById('reproductor');
+
+function mostrarAviso(texto){
+  aviso.textContent = texto;
+  aviso.style.display = 'block';
+}
+
+function pintarTiempo(){
+  var m = Math.floor(segundos / 60);
+  var s = segundos % 60;
+  contador.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function alternar(){
+  if(grabadora && grabadora.state === 'recording'){ grabadora.stop(); return; }
+  comenzar();
+}
+
+function comenzar(){
+  aviso.style.display = 'none';
+
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    mostrarAviso('Este navegador no permite grabar audio. Pruebe con Chrome en el computador.');
+    return;
+  }
+
+  navigator.mediaDevices.getUserMedia({audio: true}).then(function(flujo){
+    trozos = [];
+    segundos = 0;
+    pintarTiempo();
+    grabadora = new MediaRecorder(flujo);
+
+    grabadora.ondataavailable = function(e){ if(e.data.size) trozos.push(e.data); };
+
+    grabadora.onstop = function(){
+      flujo.getTracks().forEach(function(t){ t.stop(); });
+      clearInterval(cronometro);
+      caja.classList.remove('grabando');
+
+      var blob = new Blob(trozos, {type: 'audio/webm'});
+      var mb = blob.size / (1024 * 1024);
+      if(mb > TOPE_MB){
+        mostrarAviso('La grabación pesa ' + mb.toFixed(1) + ' MB y el máximo es ' + TOPE_MB +
+                     ' MB. Grabe un mensaje más breve.');
+        reiniciar();
+        return;
+      }
+
+      reproductor.src = URL.createObjectURL(blob);
+      reproductor.style.display = 'block';
+
+      var lector = new FileReader();
+      lector.onload = function(){
+        base64 = lector.result;
+        btnEnviar.disabled = false;
+        estado.innerHTML = '<span class="punto"></span>Grabación lista · ' +
+          (blob.size / 1024).toFixed(0) + ' KB. Escúchela antes de enviarla.';
+      };
+      lector.readAsDataURL(blob);
+
+      btnGrabar.style.display = 'none';
+      btnRepetir.style.display = 'block';
+    };
+
+    grabadora.start();
+    caja.classList.add('grabando');
+    btnGrabar.textContent = 'Detener';
+    btnGrabar.classList.add('detener');
+    estado.innerHTML = '<span class="punto"></span>Grabando…';
+
+    cronometro = setInterval(function(){
+      segundos++;
+      pintarTiempo();
+      if(segundos >= TOPE_SEGUNDOS){
+        grabadora.stop();
+        mostrarAviso('Se alcanzó el máximo de cinco minutos y la grabación se detuvo sola.');
+      }
+    }, 1000);
+
+  }).catch(function(err){
+    var mensaje = 'No se pudo acceder al micrófono. ';
+    if(err && err.name === 'NotAllowedError'){
+      mensaje += 'Presione el ícono a la izquierda de la dirección, permita el micrófono y ' +
+                 'recargue esta ventana.';
+    } else if(err && err.name === 'NotFoundError'){
+      mensaje += 'El equipo no tiene micrófono disponible.';
+    } else {
+      mensaje += 'Revise los permisos del navegador.';
+    }
+    mostrarAviso(mensaje);
+  });
+}
+
+function reiniciar(){
+  base64 = '';
+  btnEnviar.disabled = true;
+  btnGrabar.style.display = 'block';
+  btnGrabar.textContent = 'Comenzar a grabar';
+  btnGrabar.classList.remove('detener');
+  btnRepetir.style.display = 'none';
+  reproductor.style.display = 'none';
+  estado.innerHTML = '<span class="punto"></span>Listo para grabar';
+  segundos = 0;
+  pintarTiempo();
+}
+
+function repetir(){ reiniciar(); }
+
+function enviar(){
+  if(!base64){ mostrarAviso('Todavía no hay ninguna grabación.'); return; }
+  if(!window.opener){
+    mostrarAviso('Esta ventana perdió el vínculo con el sistema. Ciérrela y vuelva a abrir ' +
+                 'la grabación desde el panel.');
+    return;
+  }
+  window.opener.postMessage({tipo: 'mensajeDeVoz', datos: base64, segundos: segundos}, '*');
+  estado.innerHTML = 'Grabación enviada al sistema. Puede cerrar esta ventana.';
+  btnEnviar.disabled = true;
+  setTimeout(function(){ window.close(); }, 900);
+}
+</script>
+</body>
+</html>
